@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quicklist — Lista de Compras</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome (ícones) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- ── Cabeçalho ── -->
+    <header>
+      <div class="logo">
+        <div class="logo-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        quicklist
+      </div>
+    </header>
+
+    <!-- ── Card principal ── -->
+    <main class="card" role="main">
+      <div class="card-inner">
+
+        <a href="#" class="back-link" aria-label="Voltar">
+          <i class="fa-solid fa-arrow-left"></i>
+          Voltar
+        </a>
+
+        <h1 class="list-title">Compras da semana</h1>
+
+        <!-- Input de adição -->
+        <div class="input-row">
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="itemInput"
+              class="item-input"
+              placeholder="Adicione um novo item"
+              autocomplete="off"
+              aria-label="Novo item"
+            />
+          </div>
+          <button class="add-btn" id="addBtn" aria-label="Adicionar item">
+            Adicionar item
+          </button>
+        </div>
+
+        <!-- Lista de itens (populada via JS) -->
+        <ul class="item-list" id="itemList" aria-label="Lista de itens" role="list"></ul>
+
+        <!-- Estado vazio -->
+        <div class="empty" id="emptyState" aria-live="polite">
+          <div class="empty-icon">🛒</div>
+          <p>Sua lista está vazia.<br />Adicione o primeiro item acima!</p>
+        </div>
+
+      </div><!-- /card-inner -->
+    </main>
+
+  </div><!-- /page -->
+
+  <!-- ── Toast de remoção ── -->
+  <div class="toast-wrap" id="toastWrap" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast">
+      <i class="fa-solid fa-circle-exclamation"></i>
+      <span class="toast-msg">O item foi removido da lista</span>
+      <button class="toast-close" id="toastClose" aria-label="Fechar">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="JS/script.js"></script>
+</body>
+</html>

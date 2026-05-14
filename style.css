@@ -1,0 +1,453 @@
+/* ════════════════════════════════════════
+   style.css — Quicklist
+   ════════════════════════════════════════ */
+
+/* ── Reset & Box Model ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Variáveis de Design ── */
+:root {
+  --bg:          #1a1a1a;
+  --card:        #ffffff;
+  --accent:      #e8386d;
+  --accent-h:    #d42d60;
+  --accent-soft: #fdf0f4;
+  --border:      #ececec;
+  --text:        #1a1a1a;
+  --muted:       #9ca3af;
+  --danger:      #e83838;
+  --radius-lg:   18px;
+  --radius-sm:   8px;
+  --shadow:      0 8px 40px rgba(0, 0, 0, 0.14);
+  --transition:  0.18s ease;
+}
+
+/* ── Base ── */
+html,
+body {
+  height: 100%;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Grain overlay decorativo */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ── Layout da Página ── */
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px 100px;
+}
+
+/* ════════════════════════════════════════
+   CABEÇALHO / LOGOTIPO
+   ════════════════════════════════════════ */
+header {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 0 28px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--accent);
+  user-select: none;
+}
+
+.logo-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5px;
+}
+
+.logo-icon span {
+  display: block;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width var(--transition);
+}
+
+.logo-icon span:nth-child(1) { width: 18px; height: 2.5px; }
+.logo-icon span:nth-child(2) { width: 13px; height: 2.5px; }
+.logo-icon span:nth-child(3) { width: 16px; height: 2.5px; }
+
+/* ════════════════════════════════════════
+   CARD PRINCIPAL
+   ════════════════════════════════════════ */
+.card {
+  width: 100%;
+  max-width: 680px;
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card-inner {
+  padding: 36px 36px 28px;
+}
+
+/* Link "Voltar" */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  margin-bottom: 18px;
+  opacity: 0.85;
+  transition: opacity var(--transition);
+}
+
+.back-link i {
+  font-size: 12px;
+}
+
+.back-link:hover {
+  opacity: 1;
+}
+
+/* Título da lista */
+.list-title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 24px;
+  color: var(--text);
+}
+
+/* ════════════════════════════════════════
+   INPUT DE ADIÇÃO
+   ════════════════════════════════════════ */
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.input-wrap {
+  flex: 1;
+}
+
+.item-input {
+  width: 100%;
+  height: 46px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: #fff;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.item-input::placeholder {
+  color: var(--muted);
+}
+
+.item-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(232, 56, 109, 0.12);
+}
+
+/* Botão "Adicionar item" */
+.add-btn {
+  height: 46px;
+  padding: 0 22px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 3px 12px rgba(232, 56, 109, 0.35);
+  transition: background var(--transition), transform 0.1s ease, box-shadow var(--transition);
+}
+
+.add-btn:hover {
+  background: var(--accent-h);
+  box-shadow: 0 4px 18px rgba(232, 56, 109, 0.45);
+}
+
+.add-btn:active {
+  transform: scale(0.97);
+}
+
+/* ════════════════════════════════════════
+   LISTA DE ITENS
+   ════════════════════════════════════════ */
+.item-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Linha de cada item */
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  animation: slideIn 0.22s ease both;
+}
+
+.item-row:last-child {
+  border-bottom: none;
+}
+
+/* Animação de entrada */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animação de saída (ao remover) */
+.item-row.removing {
+  animation: slideOut 0.22s ease forwards;
+  overflow: hidden;
+}
+
+@keyframes slideOut {
+  to {
+    opacity: 0;
+    transform: translateX(14px);
+    max-height: 0;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+/* ── Checkbox customizado ── */
+.checkbox-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.checkbox-wrap input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 2;
+  margin: 0;
+}
+
+.checkbox-custom {
+  position: absolute;
+  inset: 0;
+  border: 1.8px solid #d1d5db;
+  border-radius: 5px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.checkbox-custom svg {
+  opacity: 0;
+  transform: scale(0.5);
+  color: #fff;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.checkbox-wrap input:checked + .checkbox-custom {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.checkbox-wrap input:checked + .checkbox-custom svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ── Label do item ── */
+.item-label {
+  flex: 1;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--transition);
+}
+
+.item-row.done .item-label {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* ── Botão de deletar ── */
+.del-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #c8ccd2;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  flex-shrink: 0;
+  transition: color var(--transition), background var(--transition);
+}
+
+.del-btn:hover {
+  color: var(--danger);
+  background: #fff0f0;
+}
+
+/* ════════════════════════════════════════
+   ESTADO VAZIO
+   ════════════════════════════════════════ */
+.empty {
+  display: none;
+  text-align: center;
+  padding: 40px 0 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.empty.visible {
+  display: block;
+}
+
+.empty-icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+/* ════════════════════════════════════════
+   TOAST — "Item removido"
+   ════════════════════════════════════════ */
+.toast-wrap {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 999;
+  min-width: 280px;
+  max-width: calc(100vw - 32px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast-wrap.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: all;
+}
+
+.toast {
+  background: var(--danger);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 24px rgba(232, 56, 56, 0.4);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.toast .fa-circle-exclamation {
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.toast-msg {
+  flex: 1;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.75);
+  padding: 0 2px;
+  font-size: 14px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color var(--transition);
+}
+
+.toast-close:hover {
+  color: #fff;
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVO — Mobile (≤ 520px)
+   ════════════════════════════════════════ */
+@media (max-width: 520px) {
+  header {
+    padding: 24px 0 18px;
+  }
+
+  .card-inner {
+    padding: 24px 20px 20px;
+  }
+
+  .list-title {
+    font-size: 21px;
+  }
+
+  .input-row {
+    flex-direction: column;
+  }
+
+  .add-btn {
+    width: 100%;
+  }
+
+  .toast-wrap {
+    bottom: 20px;
+  }
+}
